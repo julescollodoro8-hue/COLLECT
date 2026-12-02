@@ -4,66 +4,135 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090914">
-  <meta name="description" content="COLLECT - Collect. Discover. Compete.">
+  <meta name="theme-color" content="#080812">
   <title>COLLECT — Collect. Discover. Compete.</title>
+  <meta name="description" content="Discover, collect and compete with personalities from around the world.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
+
 <body>
 
   <header class="navbar">
     <a class="logo" href="#">COLLECT<span>.</span></a>
-    <button class="menu-button" aria-label="Ouvrir le menu">☰</button>
+
+    <nav class="nav-links">
+      <a href="#home">HOME</a>
+      <a href="#game">PACKS</a>
+      <a href="#game">COLLECTION</a>
+    </nav>
+
+    <a href="#game" class="nav-button">PLAY NOW ↗</a>
   </header>
 
   <main>
-    <section class="hero">
-      <p class="eyebrow">THE WORLD OF COLLECTIBLES</p>
 
-      <h1>
-        COLLECT.<br>
-        DISCOVER.<br>
-        <span>COMPETE.</span>
-      </h1>
+    <section class="hero" id="home">
 
-      <p class="subtitle">
-        Build your collection. Discover legendary personalities.
-        Become a legend.
-      </p>
+      <div class="hero-content">
+        <div class="eyebrow">
+          <span class="live-dot"></span>
+          THE WORLD OF COLLECTING
+        </div>
 
-      <button class="primary-button" id="start-button">
-        ENTER COLLECT ↗
-      </button>
+        <h1>
+          COLLECT.<br>
+          <span>DISCOVER.</span><br>
+          COMPETE.
+        </h1>
+
+        <p class="hero-description">
+          Discover legendary personalities.
+          Build your collection.
+          Become a legend.
+        </p>
+
+        <div class="hero-actions">
+          <button id="start-button" class="primary-button">
+            ENTER THE GAME ↗
+          </button>
+          <a href="#features" class="secondary-button">
+            DISCOVER MORE
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div>
+            <strong>∞</strong>
+            <span>PERSONALITIES</span>
+          </div>
+          <div>
+            <strong>06</strong>
+            <span>RARITY LEVELS</span>
+          </div>
+          <div>
+            <strong>01</strong>
+            <span>GLOBAL UNIVERSE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <div class="orbit orbit-one"></div>
+        <div class="orbit orbit-two"></div>
+        <div class="hero-card">
+          <span class="hero-card-label">COLLECT ORIGINAL</span>
+          <div class="hero-card-symbol">✦</div>
+          <div class="hero-card-name">YOUR NEXT<br>LEGEND</div>
+          <div class="hero-card-rarity">DISCOVER THE IMPOSSIBLE</div>
+        </div>
+        <div class="floating-star">✧</div>
+        <div class="floating-star star-two">✦</div>
+      </div>
+
     </section>
 
-    <section class="features">
-      <h2>YOUR COLLECTION STARTS HERE</h2>
+    <section class="features" id="features">
+      <div class="section-heading">
+        <span>ONE UNIVERSE. ENDLESS POSSIBILITIES.</span>
+        <h2>YOUR COLLECTION<br>STARTS HERE.</h2>
+      </div>
 
       <div class="feature-grid">
         <article class="feature-card">
-          <span>🎴</span>
-          <h3>COLLECT</h3>
-          <p>Discover and collect thousands of personalities.</p>
+          <span>01 / COLLECT</span>
+          <div class="feature-icon">✦</div>
+          <h3>BUILD YOUR LEGACY</h3>
+          <p>Discover personalities and create a collection that represents you.</p>
         </article>
 
         <article class="feature-card">
-          <span>✨</span>
-          <h3>DISCOVER</h3>
-          <p>Find rare cards and unlock mysterious mutations.</p>
+          <span>02 / DISCOVER</span>
+          <div class="feature-icon">◈</div>
+          <h3>FIND THE RAREST</h3>
+          <p>Open packs, discover mutations and hunt for secret cards.</p>
         </article>
 
         <article class="feature-card">
-          <span>🏆</span>
-          <h3>COMPETE</h3>
-          <p>Challenge players and climb the global rankings.</p>
+          <span>03 / COMPETE</span>
+          <div class="feature-icon">⚡</div>
+          <h3>PROVE YOURSELF</h3>
+          <p>Challenge other collectors and climb the global rankings.</p>
         </article>
       </div>
     </section>
+
+    <section class="game-intro">
+      <span>THE GAME IS WAITING</span>
+      <h2>READY TO<br><span>COLLECT?</span></h2>
+      <button class="primary-button" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">
+        EXPLORE THE GAME ↗
+      </button>
+    </section>
+
   </main>
 
   <footer>
-    <p>COLLECT © 2026 — COLLECT. DISCOVER. COMPETE.</p>
+    <a class="logo" href="#">COLLECT<span>.</span></a>
+    <p>COLLECT. DISCOVER. COMPETE.</p>
+    <p>© 2026 COLLECT — THE WORLD IS YOUR COLLECTION.</p>
   </footer>
 
 </body>
