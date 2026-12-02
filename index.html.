@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="COLLECT - Collect. Discover. Compete.">
+  <title>COLLECT — Collect. Discover. Compete.</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+  <header class="navbar">
+    <a class="logo" href="#">COLLECT<span>.</span></a>
+    <button class="menu-button" aria-label="Ouvrir le menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">THE WORLD OF COLLECTIBLES</p>
+
+      <h1>
+        COLLECT.<br>
+        DISCOVER.<br>
+        <span>COMPETE.</span>
+      </h1>
+
+      <p class="subtitle">
+        Build your collection. Discover legendary personalities.
+        Become a legend.
+      </p>
+
+      <button class="primary-button" id="start-button">
+        ENTER COLLECT ↗
+      </button>
+    </section>
+
+    <section class="features">
+      <h2>YOUR COLLECTION STARTS HERE</h2>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <span>🎴</span>
+          <h3>COLLECT</h3>
+          <p>Discover and collect thousands of personalities.</p>
+        </article>
+
+        <article class="feature-card">
+          <span>✨</span>
+          <h3>DISCOVER</h3>
+          <p>Find rare cards and unlock mysterious mutations.</p>
+        </article>
+
+        <article class="feature-card">
+          <span>🏆</span>
+          <h3>COMPETE</h3>
+          <p>Challenge players and climb the global rankings.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>COLLECT © 2026 — COLLECT. DISCOVER. COMPETE.</p>
+  </footer>
+
+</body>
+</html>
