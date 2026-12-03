@@ -1,332 +1,149 @@
 
 const personalities = [
-  { name: "Marie Curie", category: "SCIENCE", symbol: "⚛️", color: "#54d6ff", stats: [88, 98, 99, 100, 99, 95] },
-  { name: "Serena Williams", category: "SPORT", symbol: "🎾", color: "#ff55a5", stats: [95, 96, 98, 99, 98, 97] },
-  { name: "Leonardo da Vinci", category: "ART", symbol: "🎨", color: "#e5bd65", stats: [85, 97, 100, 99, 100, 96] },
-  { name: "Albert Einstein", category: "SCIENCE", symbol: "🧠", color: "#55baff", stats: [97, 99, 100, 100, 100, 99] },
-  { name: "Michael Jordan", category: "SPORT", symbol: "🏀", color: "#ff8c42", stats: [99, 97, 99, 100, 100, 99] },
-  { name: "Frida Kahlo", category: "ART", symbol: "🌺", color: "#ff668d", stats: [82, 91, 98, 95, 99, 91] },
-  { name: "William Shakespeare", category: "LITERATURE", symbol: "📜", color: "#d9b36c", stats: [86, 97, 99, 100, 100, 98] },
-  { name: "Ada Lovelace", category: "TECH", symbol: "💻", color: "#a78bfa", stats: [76, 94, 100, 96, 99, 91] },
-  { name: "Cristiano Ronaldo", category: "SPORT", symbol: "⚽", color: "#f5cf52", stats: [100, 99, 98, 100, 99, 100] },
-  { name: "Beyoncé", category: "MUSIC", symbol: "🎤", color: "#e8b65b", stats: [99, 98, 99, 99, 98, 100] },
-  { name: "Nikola Tesla", category: "SCIENCE", symbol: "⚡", color: "#66d9ff", stats: [88, 96, 100, 98, 100, 95] },
-  { name: "Taylor Swift", category: "MUSIC", symbol: "🎵", color: "#d58bff", stats: [100, 98, 97, 99, 95, 100] }
+  {name:"Tom Cruise",category:"CINEMA",rarity:"Legendary",emoji:"🎬",price:25000,income:300},
+  {name:"Elon Musk",category:"TECH",rarity:"Divine",emoji:"🚀",price:5000000,income:100000},
+  {name:"Serena Williams",category:"SPORT",rarity:"Epic",emoji:"🎾",price:12000,income:180},
+  {name:"Cristiano Ronaldo",category:"SPORT",rarity:"Mythic",emoji:"⚽",price:250000,income:12000},
+  {name:"Lionel Messi",category:"SPORT",rarity:"Mythic",emoji:"⚽",price:250000,income:11500},
+  {name:"Beyoncé",category:"MUSIC",rarity:"Legendary",emoji:"🎤",price:40000,income:500},
+  {name:"Taylor Swift",category:"MUSIC",rarity:"Mythic",emoji:"🎵",price:300000,income:15000},
+  {name:"Marie Curie",category:"SCIENCE",rarity:"Legendary",emoji:"🧪",price:30000,income:400},
+  {name:"Albert Einstein",category:"SCIENCE",rarity:"Mythic",emoji:"🧠",price:180000,income:8000},
+  {name:"Leonardo da Vinci",category:"ART",rarity:"Divine",emoji:"🎨",price:900000,income:25000},
+  {name:"Michael Jordan",category:"SPORT",rarity:"Legendary",emoji:"🏀",price:50000,income:800},
+  {name:"Ariana Grande",category:"MUSIC",rarity:"Epic",emoji:"🎙️",price:15000,income:220},
+  {name:"MrBeast",category:"INTERNET",rarity:"Mythic",emoji:"📹",price:220000,income:10000},
+  {name:"Ada Lovelace",category:"SCIENCE",rarity:"Epic",emoji:"💻",price:14000,income:200},
+  {name:"Nikola Tesla",category:"SCIENCE",rarity:"Legendary",emoji:"⚡",price:45000,income:650},
+  {name:"William Shakespeare",category:"HISTORY",rarity:"Legendary",emoji:"📜",price:35000,income:450},
+  {name:"Frida Kahlo",category:"ART",rarity:"Epic",emoji:"🌺",price:13000,income:190},
+  {name:"Dwayne Johnson",category:"CINEMA",rarity:"Epic",emoji:"🎥",price:18000,income:280},
+  {name:"Rihanna",category:"MUSIC",rarity:"Legendary",emoji:"💎",price:55000,income:900},
+  {name:"Kylian Mbappé",category:"SPORT",rarity:"Legendary",emoji:"⚽",price:65000,income:1100}
 ];
 
-const rarities = [
-  { name: "Common", chance: 48, color: "#a7b0c0" },
-  { name: "Rare", chance: 27, color: "#42a5ff" },
-  { name: "Epic", chance: 15, color: "#b46aff" },
-  { name: "Legendary", chance: 7, color: "#ffb52e" },
-  { name: "Mythic", chance: 2.5, color: "#ff4f8b" },
-  { name: "Divine", chance: 0.5, color: "#fff0a6" }
-];
+const SAVE_KEY = "collect_save_v2";
 
-const mutations = [
-  { name: "Gold", color: "#ffd45c", symbol: "✦" },
-  { name: "Crystal", color: "#77eaff", symbol: "❖" },
-  { name: "Neon", color: "#8cff7a", symbol: "✧" },
-  { name: "Shadow", color: "#a68cff", symbol: "◈" },
-  { name: "Cosmic", color: "#e18cff", symbol: "✺" },
-  { name: "Glitched", color: "#ff6d9d", symbol: "⌁" },
-  { name: "Rainbow", color: "#ff9de2", symbol: "✿" }
-];
+let save = JSON.parse(localStorage.getItem(SAVE_KEY) || "null") || {
+  money: 100000,
+  owned: [],
+  lastSeen: Date.now()
+};
 
-const storageKey = "collect_cards_v2";
-const packKey = "collect_packs_v2";
-
-let collection = JSON.parse(localStorage.getItem(storageKey) || "[]");
-let packs = JSON.parse(localStorage.getItem(packKey) || '{"mini":3,"classic":2,"mega":1}');
-
-function saveGame() {
-  localStorage.setItem(storageKey, JSON.stringify(collection));
-  localStorage.setItem(packKey, JSON.stringify(packs));
+function persist() {
+  save.lastSeen = Date.now();
+  localStorage.setItem(SAVE_KEY, JSON.stringify(save));
 }
 
-function randomRarity() {
-  let number = Math.random() * 100;
-  for (const rarity of rarities) {
-    number -= rarity.chance;
-    if (number <= 0) return rarity;
+function formatNumber(number) {
+  return Math.floor(number).toLocaleString("fr-FR");
+}
+
+function totalIncome() {
+  return save.owned.reduce((sum, card) => sum + card.income, 0);
+}
+
+function renderMarket() {
+  const market = document.getElementById("market-cards");
+  if (!market) return;
+
+  market.innerHTML = personalities.map((card, index) => {
+    const alreadyOwned = save.owned.some(item => item.name === card.name);
+
+    return `
+      <article class="placeholder-card">
+        <div class="placeholder-art">${card.emoji}</div>
+        <h3>${card.name}</h3>
+        <p class="muted">${card.category} · ${card.rarity}</p>
+        <p class="price">${formatNumber(card.income)} $ / sec</p>
+        <p class="muted">Price: ${formatNumber(card.price)} $</p>
+        <button class="primary" data-buy="${index}" ${alreadyOwned ? "disabled" : ""}>
+          ${alreadyOwned ? "OWNED ✓" : "BUY CARD"}
+        </button>
+      </article>
+    `;
+  }).join("");
+}
+
+function renderBinder() {
+  const binder = document.getElementById("binder-cards");
+  if (!binder) return;
+
+  if (save.owned.length === 0) {
+    binder.innerHTML = '<p class="muted">Your binder is waiting for its first cards.</p>';
+    return;
   }
-  return rarities[0];
-}
 
-function createCard() {
-  const person = personalities[Math.floor(Math.random() * personalities.length)];
-  const rarity = randomRarity();
-  const mutation = Math.random() < 0.08
-    ? mutations[Math.floor(Math.random() * mutations.length)]
-    : null;
-
-  const bonus = mutation ? 3 : 0;
-
-  return {
-    id: Date.now() + Math.random(),
-    name: person.name,
-    category: person.category,
-    symbol: person.symbol,
-    color: person.color,
-    rarity: rarity.name,
-    rarityColor: rarity.color,
-    mutation: mutation ? mutation.name : null,
-    mutationColor: mutation ? mutation.color : null,
-    stats: person.stats.map(value => Math.min(100, value + bonus))
-  };
-}
-
-function addGameStyles() {
-  if (document.getElementById("collect-game-styles")) return;
-
-  const style = document.createElement("style");
-  style.id = "collect-game-styles";
-  style.textContent = `
-    #collect-game {
-      max-width: 1150px;
-      margin: 65px auto;
-      padding: 25px 18px;
-      color: #fff;
-      font-family: inherit;
-    }
-    #collect-game h2 {
-      font-size: clamp(26px, 5vw, 38px);
-      margin-bottom: 8px;
-    }
-    #collect-game .cg-subtitle {
-      color: #a7a7bd;
-      margin-bottom: 28px;
-    }
-    #collect-game .cg-packs {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
-      gap: 16px;
-      margin: 22px 0 42px;
-    }
-    #collect-game .cg-pack {
-      padding: 22px 14px;
-      border: 1px solid #38304f;
-      border-radius: 17px;
-      background: linear-gradient(145deg,#211b38,#11111d);
-      text-align: center;
-    }
-    #collect-game .cg-pack-icon {
-      font-size: 45px;
-      margin: 8px;
-    }
-    #collect-game .cg-pack button {
-      width: 100%;
-      padding: 12px;
-      margin-top: 15px;
-      border: 0;
-      border-radius: 10px;
-      color: white;
-      font-weight: bold;
-      background: linear-gradient(90deg,#713bda,#a34ee8);
-      cursor: pointer;
-    }
-    #collect-game button:disabled {
-      opacity: .4;
-      cursor: not-allowed;
-    }
-    #collect-game .cg-section-title {
-      margin: 36px 0 18px;
-      font-size: 24px;
-    }
-    #collect-game .cg-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
-      gap: 17px;
-    }
-    #collect-game .cg-card {
-      position: relative;
-      overflow: hidden;
-      padding: 13px;
-      border-radius: 17px;
-      border: 1px solid var(--rarity);
-      background:
-        radial-gradient(circle at 50% 20%, color-mix(in srgb,var(--rarity) 32%,transparent),transparent 55%),
-        linear-gradient(155deg,#252139,#101019 75%);
-      box-shadow: 0 0 18px color-mix(in srgb,var(--rarity) 18%,transparent);
-      text-align: center;
-    }
-    #collect-game .cg-card-art {
-      display: grid;
-      place-items: center;
-      height: 125px;
-      margin: 10px 0;
-      border-radius: 12px;
-      background: radial-gradient(circle,var(--person-color),#171526 72%);
-      font-size: 64px;
-      text-shadow: 0 0 20px white;
-    }
-    #collect-game .cg-rarity {
-      color: var(--rarity);
-      font-size: 12px;
-      font-weight: 900;
-      letter-spacing: 1.5px;
-      text-transform: uppercase;
-    }
-    #collect-game .cg-card h3 {
-      font-size: 16px;
-      margin: 7px 0;
-    }
-    #collect-game .cg-category {
-      color: #aaa6bd;
-      font-size: 10px;
-      letter-spacing: 1px;
-    }
-    #collect-game .cg-mutation {
-      color: var(--mutation);
-      font-size: 11px;
-      font-weight: bold;
-      margin: 7px 0;
-    }
-    #collect-game .cg-stats {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 5px;
-      margin-top: 12px;
-      text-align: left;
-      font-size: 10px;
-      color: #d7d4e5;
-    }
-    #collect-game .cg-stats span {
-      padding: 5px;
-      background: #ffffff0c;
-      border-radius: 5px;
-    }
-    #collect-game .cg-empty {
-      color: #999;
-      padding: 25px;
-      border: 1px dashed #49405e;
-      border-radius: 12px;
-      grid-column: 1/-1;
-      text-align: center;
-    }
-    #collect-game .cg-result {
-      display: grid;
-      grid-template-columns: repeat(auto-fit,minmax(155px,1fr));
-      gap: 15px;
-      margin: 20px 0;
-    }
-    #collect-game .cg-count {
-      color: #c4a4ff;
-      font-size: 13px;
-    }
-  `;
-  document.head.appendChild(style);
-}
-
-function cardHTML(card) {
-  const labels = ["Popularity", "Influence", "Talent", "Achievements", "Legacy", "Global Reach"];
-
-  return `
-    <article class="cg-card"
-      style="--rarity:${card.rarityColor};--person-color:${card.color};--mutation:${card.mutationColor || "#aaa"}">
-      <div class="cg-rarity">${card.rarity}</div>
-      <div class="cg-card-art">${card.symbol}</div>
-      <div class="cg-category">${card.category}</div>
+  binder.innerHTML = save.owned.map(card => `
+    <article class="placeholder-card">
+      <div class="placeholder-art">${card.emoji}</div>
       <h3>${card.name}</h3>
-      ${card.mutation ? `<div class="cg-mutation">${card.mutation} ${mutations.find(m => m.name === card.mutation).symbol} MUTATION</div>` : ""}
-      <div class="cg-stats">
-        ${labels.map((label, index) => `<span>${label}: <b>${card.stats[index]}</b></span>`).join("")}
-      </div>
+      <p class="muted">${card.category} · ${card.rarity}</p>
+      <p class="price">+${formatNumber(card.income)} $ / sec</p>
     </article>
-  `;
+  `).join("");
 }
 
-function renderGame() {
-  const root = document.getElementById("collect-game");
-  if (!root) return;
+function renderEmpire() {
+  const wallet = document.getElementById("wallet");
+  const balance = document.getElementById("balance");
+  const income = document.getElementById("income");
+  const owned = document.getElementById("owned");
 
-  root.innerHTML = `
-    <h2>🎴 COLLECT ARENA</h2>
-    <p class="cg-subtitle">Open packs. Discover personalities. Build your collection.</p>
-
-    <div class="cg-count">Your collection: ${collection.length} cards</div>
-
-    <h3 class="cg-section-title">✦ BOOSTER PACKS</h3>
-    <div class="cg-packs">
-      ${[
-        ["mini", "Mini Pack", "🎴", 3],
-        ["classic", "Classic Pack", "💎", 5],
-        ["mega", "Mega Pack", "👑", 10]
-      ].map(([key, name, icon, amount]) => `
-        <div class="cg-pack">
-          <div class="cg-pack-icon">${icon}</div>
-          <h3>${name}</h3>
-          <p>${amount} cards inside</p>
-          <p class="cg-count">Available: ${packs[key] || 0}</p>
-          <button data-pack="${key}" ${!packs[key] ? "disabled" : ""}>OPEN PACK</button>
-        </div>
-      `).join("")}
-    </div>
-
-    <h3 class="cg-section-title">✦ YOUR COLLECTION</h3>
-    <div class="cg-grid" id="cg-collection">
-      ${collection.length
-        ? [...collection].reverse().map(cardHTML).join("")
-        : `<div class="cg-empty">Your collection is waiting for its first cards. Open a pack!</div>`
-      }
-    </div>
-
-    <h3 class="cg-section-title">✦ NEW DISCOVERIES</h3>
-    <div class="cg-result" id="cg-results">
-      <div class="cg-empty">Your latest discoveries will appear here.</div>
-    </div>
-  `;
-
-  root.querySelectorAll("[data-pack]").forEach(button => {
-    button.addEventListener("click", () => openPack(button.dataset.pack));
-  });
+  if (wallet) wallet.textContent = formatNumber(save.money);
+  if (balance) balance.textContent = formatNumber(save.money) + " $";
+  if (income) income.textContent = formatNumber(totalIncome()) + " $/s";
+  if (owned) owned.textContent = save.owned.length;
 }
 
-function openPack(type) {
-  const amounts = { mini: 3, classic: 5, mega: 10 };
-  if (!packs[type] || !amounts[type]) return;
+function buyCard(index) {
+  const card = personalities[index];
+  if (!card) return;
 
-  packs[type]--;
-  const newCards = Array.from({ length: amounts[type] }, createCard);
-
-  collection.push(...newCards);
-  saveGame();
-
-  renderGame();
-
-  const results = document.getElementById("cg-results");
-  results.innerHTML = newCards.map(cardHTML).join("");
-
-  results.scrollIntoView({ behavior: "smooth", block: "start" });
-}
-
-function initializeCollectGame() {
-  const main = document.querySelector("main");
-  if (!main) return;
-
-  addGameStyles();
-
-  if (!document.getElementById("collect-game")) {
-    const section = document.createElement("section");
-    section.id = "collect-game";
-    section.innerHTML = "";
-    main.appendChild(section);
+  if (save.owned.some(item => item.name === card.name)) {
+    alert("You already own this card!");
+    return;
   }
 
-  renderGame();
-
-  const startButton = document.getElementById("start-button");
-  if (startButton) {
-    startButton.addEventListener("click", () => {
-      document.getElementById("collect-game").scrollIntoView({
-        behavior: "smooth"
-      });
-    });
+  if (save.money < card.price) {
+    alert("Not enough money!");
+    return;
   }
+
+  save.money -= card.price;
+  save.owned.push({...card});
+
+  persist();
+  renderAll();
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeCollectGame);
-} else {
-  initializeCollectGame();
+function renderAll() {
+  renderMarket();
+  renderBinder();
+  renderEmpire();
 }
+
+document.addEventListener("click", event => {
+  const button = event.target.closest("[data-buy]");
+  if (button) buyCard(Number(button.dataset.buy));
+});
+
+// Offline earnings: 50% of normal income.
+const elapsedSeconds = Math.max(0, (Date.now() - save.lastSeen) / 1000);
+const offlineSeconds = Math.min(elapsedSeconds, 8 * 60 * 60);
+const offlineEarnings = totalIncome() * 0.5 * offlineSeconds;
+
+if (offlineEarnings > 0) {
+  save.money += offlineEarnings;
+  alert("Welcome back! You earned " + formatNumber(offlineEarnings) + " $ while away.");
+}
+
+persist();
+renderAll();
+
+// Online earnings: full income every second.
+setInterval(() => {
+  save.money += totalIncome();
+  renderEmpire();
+  persist();
+}, 1000);
