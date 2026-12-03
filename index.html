@@ -4,136 +4,309 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#080812">
+  <meta name="theme-color" content="#090812">
   <title>COLLECT — Collect. Discover. Compete.</title>
-  <meta name="description" content="Discover, collect and compete with personalities from around the world.">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
-  <script src="script.js" defer></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #090812;
+      color: #fff;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      padding: 22px 6%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #29243b;
+      background: #100e1b;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .logo {
+      font-size: 27px;
+      font-weight: 900;
+      letter-spacing: 3px;
+      background: linear-gradient(90deg,#a77aff,#fff,#eac36b);
+      color: transparent;
+      background-clip: text;
+    }
+    .wallet {
+      color: #ffe18a;
+      background: #292139;
+      padding: 11px 15px;
+      border-radius: 12px;
+      font-weight: bold;
+      font-size: 13px;
+    }
+    .hero {
+      padding: 65px 7% 45px;
+      background:
+        radial-gradient(ellipse at 75% 20%,#42247766,transparent 55%),
+        linear-gradient(120deg,#171128,#090812);
+    }
+    .eyebrow {
+      color: #b991ff;
+      letter-spacing: 4px;
+      font-size: 11px;
+      font-weight: bold;
+    }
+    h1 {
+      font-size: clamp(42px,8vw,76px);
+      margin: 15px 0;
+      letter-spacing: -3px;
+    }
+    .gradient {
+      background: linear-gradient(90deg,#a77aff,#f3d48a);
+      color: transparent;
+      background-clip: text;
+    }
+    .hero p {
+      color: #aaa5bd;
+      max-width: 520px;
+      line-height: 1.7;
+    }
+    .nav {
+      display: flex;
+      gap: 10px;
+      padding: 18px 6%;
+      overflow-x: auto;
+      background: #100e1b;
+      border-top: 1px solid #29243b;
+      border-bottom: 1px solid #29243b;
+    }
+    .nav button {
+      white-space: nowrap;
+      border: 1px solid #39304f;
+      background: #1b1729;
+      color: #c9c1dc;
+      padding: 13px 19px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .nav button.active {
+      background: linear-gradient(90deg,#7544d8,#a45ce8);
+      color: white;
+      border-color: transparent;
+    }
+    main {
+      max-width: 1250px;
+      margin: auto;
+      padding: 35px 5%;
+      min-height: 450px;
+    }
+    .section-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    h2 { font-size: 27px; margin: 0; }
+    .muted { color: #9993ac; font-size: 13px; }
+    .market-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      padding: 10px 3px 25px;
+      scroll-snap-type: x mandatory;
+    }
+    .placeholder-card {
+      flex: 0 0 190px;
+      min-height: 280px;
+      border: 1px solid #51416f;
+      border-radius: 17px;
+      padding: 15px;
+      text-align: center;
+      background: linear-gradient(145deg,#27203e,#11101a);
+      scroll-snap-align: start;
+    }
+    .placeholder-art {
+      height: 135px;
+      display: grid;
+      place-items: center;
+      font-size: 65px;
+      border-radius: 12px;
+      background: radial-gradient(circle,#654a9b,#171326 70%);
+      margin: 12px 0;
+    }
+    .placeholder-card h3 { font-size: 16px; }
+    .price { color: #ffdf83; font-weight: bold; }
+    .panel {
+      background: linear-gradient(145deg,#1b1729,#100e19);
+      border: 1px solid #302943;
+      border-radius: 17px;
+      padding: 23px;
+      margin-bottom: 20px;
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+      gap: 13px;
+      margin: 22px 0;
+    }
+    .stat {
+      background: #211b32;
+      padding: 18px;
+      border-radius: 13px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 23px;
+      color: #e2c2ff;
+      margin-top: 9px;
+    }
+    .primary {
+      background: linear-gradient(90deg,#7544d8,#a45ce8);
+      border: 0;
+      color: white;
+      padding: 12px 18px;
+      border-radius: 10px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .view { display: none; }
+    .view.active { display: block; }
+    footer {
+      text-align: center;
+      padding: 35px 15px;
+      color: #777186;
+      border-top: 1px solid #29243b;
+      font-size: 12px;
+    }
+    @media(max-width:600px) {
+      header { padding: 17px 5%; }
+      .logo { font-size: 22px; }
+      .hero { padding: 48px 6% 35px; }
+      main { padding: 28px 5%; }
+      .placeholder-card { flex-basis: 165px; }
+    }
+  </style>
 </head>
-
 <body>
 
-  <header class="navbar">
-    <a class="logo" href="#">COLLECT<span>.</span></a>
+<header>
+  <div class="logo">COLLECT</div>
+  <div class="wallet">💰 <span id="wallet">0</span> $</div>
+</header>
 
-    <nav class="nav-links">
-      <a href="#home">HOME</a>
-      <a href="#game">PACKS</a>
-      <a href="#game">COLLECTION</a>
-    </nav>
+<section class="hero">
+  <div class="eyebrow">THE WORLD OF COLLECTING</div>
+  <h1>COLLECT.<br><span class="gradient">BUILD YOUR EMPIRE.</span></h1>
+  <p>
+    Discover legendary personalities. Build your collection.
+    Generate wealth. Become a legend.
+  </p>
+</section>
 
-    <a href="#game" class="nav-button">PLAY NOW ↗</a>
-  </header>
+<nav class="nav">
+  <button class="active" data-view="market">🛒 MARKET</button>
+  <button data-view="binder">📚 MY BINDER</button>
+  <button data-view="empire">💰 MY EMPIRE</button>
+  <button data-view="packs">🎴 PACKS</button>
+</nav>
 
-  <main>
+<main>
 
-    <section class="hero" id="home">
-
-      <div class="hero-content">
-        <div class="eyebrow">
-          <span class="live-dot"></span>
-          THE WORLD OF COLLECTING
-        </div>
-
-        <h1>
-          COLLECT.<br>
-          <span>DISCOVER.</span><br>
-          COMPETE.
-        </h1>
-
-        <p class="hero-description">
-          Discover legendary personalities.
-          Build your collection.
-          Become a legend.
-        </p>
-
-        <div class="hero-actions">
-          <button id="start-button" class="primary-button">
-            ENTER THE GAME ↗
-          </button>
-          <a href="#features" class="secondary-button">
-            DISCOVER MORE
-          </a>
-        </div>
-
-        <div class="hero-stats">
-          <div>
-            <strong>∞</strong>
-            <span>PERSONALITIES</span>
-          </div>
-          <div>
-            <strong>06</strong>
-            <span>RARITY LEVELS</span>
-          </div>
-          <div>
-            <strong>01</strong>
-            <span>GLOBAL UNIVERSE</span>
-          </div>
-        </div>
+  <section class="view active" id="market">
+    <div class="section-heading">
+      <div>
+        <h2>GLOBAL MARKET</h2>
+        <p class="muted">Discover and collect your favourite personalities.</p>
       </div>
+      <span class="muted">CARD MARKETPLACE</span>
+    </div>
 
-      <div class="hero-art">
-        <div class="orbit orbit-one"></div>
-        <div class="orbit orbit-two"></div>
-        <div class="hero-card">
-          <span class="hero-card-label">COLLECT ORIGINAL</span>
-          <div class="hero-card-symbol">✦</div>
-          <div class="hero-card-name">YOUR NEXT<br>LEGEND</div>
-          <div class="hero-card-rarity">DISCOVER THE IMPOSSIBLE</div>
-        </div>
-        <div class="floating-star">✧</div>
-        <div class="floating-star star-two">✦</div>
-      </div>
-
-    </section>
-
-    <section class="features" id="features">
-      <div class="section-heading">
-        <span>ONE UNIVERSE. ENDLESS POSSIBILITIES.</span>
-        <h2>YOUR COLLECTION<br>STARTS HERE.</h2>
-      </div>
-
-      <div class="feature-grid">
-        <article class="feature-card">
-          <span>01 / COLLECT</span>
-          <div class="feature-icon">✦</div>
-          <h3>BUILD YOUR LEGACY</h3>
-          <p>Discover personalities and create a collection that represents you.</p>
+    <div class="panel">
+      <h3>✦ FEATURED COLLECTION</h3>
+      <p class="muted">Hundreds of personalities. One universe.</p>
+      <div class="market-track" id="market-cards">
+        <article class="placeholder-card">
+          <div class="placeholder-art">🎬</div>
+          <h3>Tom Cruise</h3>
+          <p class="muted">CINEMA · LEGENDARY</p>
+          <p class="price">150 $ / sec</p>
+          <button class="primary">BUY CARD</button>
         </article>
-
-        <article class="feature-card">
-          <span>02 / DISCOVER</span>
-          <div class="feature-icon">◈</div>
-          <h3>FIND THE RAREST</h3>
-          <p>Open packs, discover mutations and hunt for secret cards.</p>
+        <article class="placeholder-card">
+          <div class="placeholder-art">🚀</div>
+          <h3>Elon Musk</h3>
+          <p class="muted">TECH · DIVINE</p>
+          <p class="price">50 000 $ / sec</p>
+          <button class="primary">BUY CARD</button>
         </article>
-
-        <article class="feature-card">
-          <span>03 / COMPETE</span>
-          <div class="feature-icon">⚡</div>
-          <h3>PROVE YOURSELF</h3>
-          <p>Challenge other collectors and climb the global rankings.</p>
+        <article class="placeholder-card">
+          <div class="placeholder-art">🎾</div>
+          <h3>Serena Williams</h3>
+          <p class="muted">SPORT · EPIC</p>
+          <p class="price">REVENUE TO COME</p>
+          <button class="primary">BUY CARD</button>
         </article>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <section class="game-intro">
-      <span>THE GAME IS WAITING</span>
-      <h2>READY TO<br><span>COLLECT?</span></h2>
-      <button class="primary-button" onclick="document.getElementById('game').scrollIntoView({behavior:'smooth'})">
-        EXPLORE THE GAME ↗
-      </button>
-    </section>
+  <section class="view" id="binder">
+    <div class="section-heading">
+      <div>
+        <h2>MY BINDER</h2>
+        <p class="muted">Your collection. Your discoveries. Your legacy.</p>
+      </div>
+    </div>
+    <div class="panel">
+      <h3>YOUR COLLECTION</h3>
+      <p class="muted">Your acquired cards will be displayed here.</p>
+      <div id="binder-cards" class="market-track">
+        <p class="muted">Your binder is waiting for its first cards.</p>
+      </div>
+    </div>
+  </section>
 
-  </main>
+  <section class="view" id="empire">
+    <h2>MY EMPIRE</h2>
+    <p class="muted">Your collection generates wealth, even while you are away.</p>
+    <div class="stats-grid">
+      <div class="stat">TOTAL BALANCE<strong id="balance">0 $</strong></div>
+      <div class="stat">ONLINE INCOME<strong id="income">0 $/s</strong></div>
+      <div class="stat">OFFLINE RATE<strong>50 %</strong></div>
+      <div class="stat">CARDS OWNED<strong id="owned">0</strong></div>
+    </div>
+    <div class="panel">
+      <h3>✦ YOUR FINANCIAL EMPIRE</h3>
+      <p class="muted">Buy personalities, grow your income and build your empire.</p>
+    </div>
+  </section>
 
-  <footer>
-    <a class="logo" href="#">COLLECT<span>.</span></a>
-    <p>COLLECT. DISCOVER. COMPETE.</p>
-    <p>© 2026 COLLECT — THE WORLD IS YOUR COLLECTION.</p>
-  </footer>
+  <section class="view" id="packs">
+    <h2>BOOSTER PACKS</h2>
+    <p class="muted">Discover surprises and expand your collection.</p>
+    <div class="stats-grid">
+      <div class="stat">🎴 MINI PACK<strong>3 CARDS</strong></div>
+      <div class="stat">💎 CLASSIC PACK<strong>5 CARDS</strong></div>
+      <div class="stat">👑 MEGA PACK<strong>10 CARDS</strong></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  COLLECT © 2026 · COLLECT. DISCOVER. COMPETE.
+</footer>
+
+<script>
+  document.querySelectorAll(".nav button").forEach(button => {
+    button.addEventListener("click", () => {
+      document.querySelectorAll(".nav button").forEach(item => item.classList.remove("active"));
+      document.querySelectorAll(".view").forEach(view => view.classList.remove("active"));
+      button.classList.add("active");
+      document.getElementById(button.dataset.view).classList.add("active");
+    });
+  });
+</script>
 
 </body>
 </html>
